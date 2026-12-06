@@ -75,6 +75,11 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulting", "description": "Technical guidance and hands-on help to plan, shape and ship digital products." } }
           ]
         },
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Notely", "url": "https://notely.se", "applicationCategory": "ProductivityApplication", "operatingSystem": "iOS, macOS, Android", "description": "AI voice notes: transcripts, summaries and insights for meetings, lectures and interviews." } },
+          { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Tillsa", "url": "https://tillsa.se", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, iPadOS, macOS, Android", "description": "A shared shopping list for your household that syncs within seconds." } },
+          { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Verifa", "url": "https://verifa.se", "applicationCategory": "FinanceApplication", "operatingSystem": "iOS, Web", "description": "Swedish bookkeeping on autopilot: AI reads receipts and invoices and books them on the BAS chart of accounts." } }
+        ],
         "sameAs": [
           "https://github.com/statecs",
           "https://twitter.com/statecs",
@@ -116,6 +121,7 @@
       <nav class="nav" aria-label="Main">
         <ul>
           <li><a class="u" href="#services">Services</a></li>
+          <li><a class="u" href="#apps">Apps</a></li>
           <li><a class="u" href="#about">About</a></li>
           <li><a class="u" href="#contact">Contact</a></li>
         </ul>
@@ -323,11 +329,54 @@
       </div>
     </section>
 
+    <!-- Apps -->
+    <section class="section" id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="label" data-reveal><span>02</span><span>Apps</span></span>
+          <h2 class="section-title" data-reveal="lines">
+            <span class="line"><span style="--i:0">We build our own</span></span>
+            <span class="line"><span style="--i:1">products, too.</span></span>
+          </h2>
+        </div>
+
+        <ul class="apps">
+          <li class="app" data-reveal style="--d:0">
+            <a class="app-link" href="https://notely.se" target="_blank" rel="noopener">
+              <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect class="d" pathLength="1" x="3" y="3" width="58" height="58" rx="15"/><g stroke-width="2.2"><line class="d" pathLength="1" x1="20" y1="28" x2="20" y2="36"/><line class="d" pathLength="1" x1="26" y1="23" x2="26" y2="41"/><line class="d" pathLength="1" x1="32" y1="17" x2="32" y2="47"/><line class="d" pathLength="1" x1="38" y1="23" x2="38" y2="41"/><line class="d" pathLength="1" x1="44" y1="28" x2="44" y2="36"/></g></g></svg>
+              <h3 class="app-name">Notely</h3>
+              <p class="app-desc">AI voice notes. Record meetings, lectures and interviews and get transcripts, summaries and insights.</p>
+              <p class="app-platforms">iPhone · Mac · Android</p>
+              <span class="app-url">notely.se <svg class="app-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+            </a>
+          </li>
+          <li class="app" data-reveal style="--d:1">
+            <a class="app-link" href="https://tillsa.se" target="_blank" rel="noopener">
+              <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect class="d" pathLength="1" x="3" y="3" width="58" height="58" rx="15"/><g stroke-width="2.2"><circle class="solid" cx="21" cy="22" r="3.2" fill="currentColor" stroke="none"/><circle class="d" pathLength="1" cx="21" cy="32" r="3"/><circle class="d" pathLength="1" cx="21" cy="42" r="3"/><line class="d" pathLength="1" x1="29" y1="22" x2="45" y2="22"/><line class="d" pathLength="1" x1="29" y1="32" x2="45" y2="32"/><line class="d" pathLength="1" x1="29" y1="42" x2="45" y2="42"/></g></g></svg>
+              <h3 class="app-name">Tillsa</h3>
+              <p class="app-desc">A shared shopping list for your household. Share one link and ticks sync within seconds.</p>
+              <p class="app-platforms">iPhone · iPad · Mac · Android</p>
+              <span class="app-url">tillsa.se <svg class="app-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+            </a>
+          </li>
+          <li class="app" data-reveal style="--d:2">
+            <a class="app-link" href="https://verifa.se" target="_blank" rel="noopener">
+              <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect class="d" pathLength="1" x="3" y="3" width="58" height="58" rx="15"/><g stroke-width="2.2"><circle class="d" pathLength="1" cx="31" cy="33" r="15"/><path class="d" pathLength="1" d="M24 32 L30 40 L45 17"/></g></g></svg>
+              <h3 class="app-name">Verifa</h3>
+              <p class="app-desc">Bookkeeping on autopilot. Reads receipts and invoices with AI and books them on the Swedish BAS chart of accounts.</p>
+              <p class="app-platforms">iPhone · Web</p>
+              <span class="app-url">verifa.se <svg class="app-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- About -->
     <section class="section" id="about">
       <div class="wrap">
         <div class="section-head">
-          <span class="label" data-reveal><span>02</span><span>About</span></span>
+          <span class="label" data-reveal><span>03</span><span>About</span></span>
           <p class="statement">Since 2011 we have helped people turn ideas into products that feel simple and work beautifully. Through consulting, technical work and hands-on development, always with the person on the other side of the screen in mind.</p>
         </div>
 
@@ -342,7 +391,7 @@
     <!-- Contact -->
     <section class="section contact" id="contact">
       <div class="wrap">
-        <span class="label" data-reveal><span>03</span><span>Contact</span></span>
+        <span class="label" data-reveal><span>04</span><span>Contact</span></span>
         <div style="margin-top: clamp(32px, 5vw, 64px)">
           <h2 class="contact-title" data-reveal="lines">
             <span class="line"><span>Have a project in mind?</span></span>

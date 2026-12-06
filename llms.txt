@@ -11,6 +11,14 @@ State Creative helps teams turn ideas into digital products that feel simple and
 - Development: Software of all kinds (web, mobile, backend, tools and AI integrations), built with care from first line to launch.
 - Consulting: technical guidance and hands-on help to plan, shape and ship digital products.
 
+## Apps
+
+Products built and run by State Creative:
+
+- Notely (https://notely.se): AI voice notes. Transcripts, summaries and insights for meetings, lectures and interviews. iPhone, Mac and Android.
+- Tillsa (https://tillsa.se): a shared shopping list for your household; share one link and ticks sync within seconds. iPhone, iPad, Mac and Android.
+- Verifa (https://verifa.se): Swedish bookkeeping on autopilot. AI reads receipts and invoices and books them on the BAS chart of accounts. iPhone and web.
+
 ## Facts
 
 - Founded: 2011

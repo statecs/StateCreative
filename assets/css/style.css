@@ -296,14 +296,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-items: center;
   gap: 24px;
   padding: clamp(24px, 3.4vw, 44px) 0;
-  transition: color 0.6s var(--ease-out), padding 0.8s var(--ease-out);
+  transition: color 0.6s var(--ease-out);
 }
+/* children slide with `translate` on hover: it moves them without changing layout, so text never re-wraps */
+.service-row > * { transition: color 0.6s var(--ease-out), translate 0.8s var(--ease-out); }
 .service-num {
   font-size: var(--fs-xs);
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--muted);
-  transition: color 0.6s var(--ease-out);
+  transition: color 0.6s var(--ease-out), translate 0.8s var(--ease-out);
 }
 .service h3 {
   font-size: var(--fs-lg);
@@ -314,14 +316,14 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-size: var(--fs-sm);
   color: var(--muted);
   max-width: 28em;
-  transition: color 0.6s var(--ease-out);
+  transition: color 0.6s var(--ease-out), translate 0.8s var(--ease-out);
 }
 .service-arrow {
   justify-self: end;
   width: 22px; height: 22px;
   opacity: 0;
   transform: translateX(-12px) rotate(-45deg);
-  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out), translate 0.8s var(--ease-out);
 }
 .service::before {
   content: "";
@@ -335,11 +337,86 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (hover: hover) {
   .service:hover::before { transform: scaleY(1); transform-origin: top center; }
-  .service:hover .service-row { color: var(--bg); padding-left: 24px; padding-right: 24px; }
+  .service:hover .service-row { color: var(--bg); }
+  .service:hover .service-row > * { translate: 24px 0; }
+  .service:hover .service-row > .service-arrow { translate: -24px 0; }
   .service:hover .service-num,
   .service:hover p { color: var(--bg); }
   .service:hover .service-arrow { opacity: 1; transform: none; }
 }
+
+/* Apps */
+.apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+.app { border-top: 1px solid var(--line); transition: border-color 0.9s var(--ease-out); }
+.app-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: clamp(24px, 3vw, 40px);
+}
+.app-icon {
+  display: block;
+  width: clamp(56px, 5vw, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  color: var(--fg);
+  transition: transform 0.9s var(--ease-out), color 0.9s var(--ease-out);
+}
+.app-name {
+  margin-top: clamp(20px, 2.4vw, 32px);
+  font-size: var(--fs-lg);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.app-desc {
+  margin-top: 12px;
+  max-width: 24em;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  transition: color 0.9s var(--ease-out);
+}
+.app-platforms {
+  margin-top: 16px;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.9s var(--ease-out);
+}
+.app-url {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: clamp(20px, 2.4vw, 28px);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+.app-url::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 17px; bottom: -0.08em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.7s var(--ease-out);
+}
+.app-arrow { width: 11px; height: 11px; transition: transform 0.6s var(--ease-out); }
+.app-link:hover .app-icon,
+.app-link:focus-visible .app-icon { transform: translateY(-6px) rotate(-4deg); }
+.app-link:hover .app-url::after,
+.app-link:focus-visible .app-url::after { transform: scaleX(1); transform-origin: left center; }
+.app-link:hover .app-arrow,
+.app-link:focus-visible .app-arrow { transform: translate(2px, -2px); }
 
 /* About / statement */
 .statement {
@@ -478,6 +555,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
 
+  /* app icons draw themselves when revealed, like the emblem */
+  .js .app[data-reveal] .app-icon .d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .app[data-reveal] .app-icon .solid { opacity: 0; }
+  .js .app[data-reveal].is-in .app-icon .d {
+    animation: draw 1.4s var(--ease-out) both;
+    animation-delay: calc(0.2s + var(--d, 0) * 0.12s);
+  }
+  .js .app[data-reveal].is-in .app-icon g g .d { animation-delay: calc(0.55s + var(--d, 0) * 0.12s); }
+  .js .app[data-reveal].is-in .app-icon .solid { animation: fade 0.6s var(--ease-out) forwards; animation-delay: calc(1s + var(--d, 0) * 0.12s); }
+
   .js [data-reveal="lines"] { opacity: 1; transform: none; }
   .js [data-reveal="lines"] .line > span {
     transform: translateY(105%);
@@ -503,7 +590,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .js .service[data-reveal] .service-row > * {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), color 0.6s var(--ease-out);
+    transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), color 0.6s var(--ease-out), translate 0.8s var(--ease-out);
     transition-delay: calc(0.12s + var(--d, 0) * 0.08s);
   }
   .js .service[data-reveal].is-in .service-row > * { opacity: 1; transform: none; }
@@ -542,8 +629,11 @@ ul { list-style: none; margin: 0; padding: 0; }
   .section-head { grid-template-columns: 1fr; }
 
   .service-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 16px; }
-  .service p { grid-column: 2; }
+  .service p { grid-column: 2; padding-right: 24px; }
   .service-arrow { display: none; }
+
+  .apps { grid-template-columns: 1fr; gap: 0; }
+  .app-link { padding-bottom: clamp(32px, 6vw, 48px); }
 }
 
 @media (max-width: 600px) {
